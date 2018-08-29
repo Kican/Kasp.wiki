@@ -1,4 +1,16 @@
 ## setup:
+1. make this models:
+ * AppUser : `KaspUser`
+ * AppRole : `KaspRole`
+ * RegisterModel : `IUserRegisterModel`
+ * UserViewModel : `UserPartialVmBase`
+ * UserEditModel : `UserEditModelBase`
+like:
+```
+public class AppUser : KaspUser {
+}
+
+```
 1. for the first make your db context from `KIdentityDbContext` like:
 ```
 public class AppIdentityDbContext : KIdentityDbContext<AppUser, KaspRole> {
