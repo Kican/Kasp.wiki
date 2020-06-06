@@ -6,7 +6,7 @@
   * UserViewModel : `UserPartialVmBase`
   * UserEditModel : `UserEditModelBase`
 like:
-```
+```c#
 public class AppUser : KaspUser {
 }
 
