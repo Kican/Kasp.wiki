@@ -28,14 +28,14 @@ public class UserEditModelBase {
 Create map(automapper) from other models to AppUser
 
 2. for the first make your db context from `KIdentityDbContext` like:
-```
+```c#
 public class AppIdentityDbContext : KIdentityDbContext<AppUser, KaspRole> {
 	public AppIdentityDbContext(DbContextOptions options) : base(options) {
 	}
 }
 ```
 3. add following config to your appsettings.json:
-```
+```c#
   "JWT": {
     "Key": "nmniJj9tK78A1Hy3cgr_mv1gNhF0T1ETw0YFYfNOJmMy0ota3rkqJWFFMKc_9AIoWmXw6JA9Hac2dp9KAY_S1R07TBCJJwONxSXVEvht_Fbbi9dbghcsMp_ZI3Fp",
     "Issuer": "http://127.0.0.1:5000",
@@ -45,7 +45,7 @@ public class AppIdentityDbContext : KIdentityDbContext<AppUser, KaspRole> {
 * you must change value of the `Key` and its a secret key ...
 * `Expire` is how much this token can be valid 
 4. in `startup`, `ConfigureServices`:
-```
+```c#
 services.AddKasp(Configuration)
 	.AddDataBase<AppIdentityDbContext>(builder => ...)
 	.AddIdentity<AppUser, KaspRole, AppIdentityDbContext>()
@@ -55,11 +55,11 @@ services.AddAuthentication()
 	.AddJwtBearer(Configuration.GetJwtConfig());
 ```
 5- in `startup`, `Configure` add
-```
+```c#
 app.UseAuthentication();
 ```
 6- make a controller with name `AccountController` from `AccountApiControllerBase` like:
-```
+```c#
 public class AccountController : AccountApiControllerBase<AppUser, AppUserRegisterModel, UserPartialVmBase, UserEditModelBase> {
 	public AccountController(IMapper mapper, IOptions<JwtConfig> config) : base(mapper, config) {
 	}
