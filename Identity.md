@@ -35,7 +35,7 @@ public class AppIdentityDbContext : KIdentityDbContext<AppUser, KaspRole> {
 }
 ```
 3. add following config to your appsettings.json:
-```c#
+```json
   "JWT": {
     "Key": "nmniJj9tK78A1Hy3cgr_mv1gNhF0T1ETw0YFYfNOJmMy0ota3rkqJWFFMKc_9AIoWmXw6JA9Hac2dp9KAY_S1R07TBCJJwONxSXVEvht_Fbbi9dbghcsMp_ZI3Fp",
     "Issuer": "http://127.0.0.1:5000",
